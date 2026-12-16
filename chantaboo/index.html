@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d6246e">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Chantaboo</title>
+<style>
+:root{--bg:#fff6ee;--card:#fff;--txt:#2a1538;--acc:#d6246e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1b0f26;--card:#2a1a39;--txt:#f8eefc;--acc:#ff5b9d}}
+body{margin:0;background:var(--bg);color:var(--txt);font:18px system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:16px;text-align:center}
+h1{color:var(--acc);margin:8px}
+.c{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.big{font-size:1.9rem;font-weight:800}
+button{display:block;width:100%;margin:8px 0;padding:14px;border:0;border-radius:14px;background:var(--acc);color:#fff;font:700 1.05rem system-ui;cursor:pointer}
+.s{background:var(--card);color:var(--txt)}
+input{box-sizing:border-box;width:100%;padding:12px;font-size:1rem}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+.sw{display:flex;background:var(--acc);border-radius:99px;padding:6px;margin:14px 0}
+.sw button{margin:0;background:none;color:#fff;border-radius:99px;padding:12px 4px}
+.sw button.on{background:#fff;color:var(--acc)}
+a.b{display:block;margin:8px 0;padding:14px;border-radius:14px;background:var(--card);color:var(--txt);font-weight:700;text-decoration:none}
+main{padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+button,a.b{box-sizing:border-box;min-height:54px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a.b{display:flex;align-items:center;justify-content:center}
+button:active,a.b:active{transform:scale(.97)}
+h1{font-size:1.6rem}
+.big{overflow-wrap:anywhere}
+iframe{display:block}
+@media(orientation:landscape) and (max-height:500px){iframe{height:65vh;aspect-ratio:auto}}
+</style></head><body><main>
+<h1>🎤 Chantaboo</h1><div id="sc"></div><div id="v"></div><p id="q" style="font-size:.75rem;opacity:.5"></p>
+</main><script>
+const CARDS=`Père Noël:cadeau,barbe,rouge,traîneau,cheminée
+Tour Eiffel:Paris,fer,monument,haute,France
+Zinédine Zidane:foot,tête,1998,Marseille,ballon
+Harry Potter:sorcier,baguette,Poudlard,cicatrice,magie
+Brosse à dents:dentifrice,bouche,laver,matin,dentiste
+Astérix:Gaulois,Obélix,potion,Romains,moustache
+La Joconde:tableau,Louvre,sourire,Vinci,peinture
+Pizza:Italie,fromage,four,tomate,pâte
+Titanic:bateau,iceberg,couler,Rose,film
+Johnny Hallyday:rock,chanteur,idole,Laeticia,moto
+Réfrigérateur:froid,cuisine,aliments,porte,glaçons
+Napoléon:empereur,Corse,Waterloo,chapeau,guerre
+Girafe:cou,Afrique,taches,grande,zoo
+Spider-Man:araignée,toile,Peter,masque,héros
+Camping:tente,vacances,caravane,dormir,nature
+Shrek:ogre,vert,âne,marais,princesse
+Parapluie:pluie,ouvrir,mouillé,manche,eau
+Mariage:robe,alliance,mairie,oui,fête
+Louis de Funès:gendarme,acteur,grimace,comique,Saint-Tropez
+Croissant:boulangerie,beurre,petit-déjeuner,pâtisserie,lune
+Dentiste:dent,carie,fauteuil,bouche,fraise
+Pikachu:Pokémon,jaune,électrique,Sacha,éclair
+Aspirateur:poussière,ménage,sol,bruit,sac
+Mont Saint-Michel:marée,Normandie,abbaye,île,Bretagne
+Cléopâtre:Égypte,reine,nez,pharaon,César
+Raclette:fromage,hiver,pommes de terre,charcuterie,fondre
+Zorro:masque,cheval,épée,noir,Z
+Permis de conduire:voiture,examen,code,auto-école,volant
+Moustique:piquer,été,sang,bouton,nuit
+Charlie Chaplin:muet,moustache,canne,chapeau,cinéma
+Ascenseur:étage,monter,bouton,escalier,immeuble
+Reine des neiges:Elsa,glace,Olaf,Anna,Disney
+Michael Jackson:pop,danse,Thriller,gant,roi
+Céline Dion:Québec,chanteuse,Titanic,René,voix
+Batman:chauve-souris,Gotham,Robin,cape,Joker
+Mickey:souris,Disney,oreilles,Minnie,Donald
+Le Roi Lion:Simba,savane,Disney,Scar,Afrique
+Superman:voler,cape,Krypton,héros,S
+Cendrillon:pantoufle,minuit,citrouille,prince,carrosse
+Obélix:menhir,Astérix,sanglier,gros,Gaulois
+Tintin:Milou,reporter,houppette,Haddock,BD
+James Bond:007,espion,agent,anglais,martini
+Dracula:vampire,sang,dents,nuit,ail
+Sherlock Holmes:détective,pipe,Watson,enquête,Londres
+Marilyn Monroe:actrice,blonde,robe,Kennedy,star
+Kylian Mbappé:foot,attaquant,Bondy,Real,ballon
+Albert Einstein:savant,relativité,langue,génie,physique
+Barbie:poupée,Ken,rose,blonde,jouet
+Les Schtroumpfs:bleu,Gargamel,petit,champignon,Schtroumpfette
+Statue de la Liberté:New York,flamme,Amérique,cadeau,verte
+Pyramides:Égypte,pharaon,désert,triangle,momie
+Lune:nuit,ciel,astronaute,Terre,ronde
+Arc-en-ciel:couleurs,pluie,soleil,ciel,sept
+Volcan:lave,éruption,montagne,feu,cratère
+Plage:sable,mer,vacances,soleil,serviette
+Ski:neige,montagne,piste,hiver,bâtons
+Piscine:nager,eau,maillot,plonger,chlore
+Cinéma:film,écran,popcorn,salle,acteur
+École:élève,maître,classe,cartable,apprendre
+Hôpital:médecin,malade,infirmière,soigner,urgences
+Boulangerie:pain,baguette,croissant,four,gâteau
+Supermarché:courses,caddie,caisse,magasin,rayon
+Avion:voler,pilote,ailes,aéroport,ciel
+Vélo:pédales,roues,guidon,Tour de France,casque
+Train:rails,gare,SNCF,wagon,billet
+Téléphone:appeler,portable,allô,numéro,écran
+Télévision:écran,chaîne,télécommande,émission,regarder
+Ordinateur:clavier,souris,écran,internet,bureau
+Lunettes:yeux,voir,verres,nez,soleil
+Montre:heure,poignet,temps,aiguilles,bracelet
+Chaussettes:pieds,chaussures,paire,laver,trou
+Oreiller:dormir,tête,lit,nuit,plume
+Grille-pain:tartine,matin,chaud,griller,petit-déjeuner
+Micro-ondes:réchauffer,cuisine,minutes,four,tourner
+Parfum:odeur,sentir,flacon,bon,cou
+Ballon:rond,foot,jouer,gonfler,lancer
+Guitare:cordes,musique,jouer,instrument,accords
+Chocolat:cacao,noir,lait,Pâques,sucré
+Glace:froid,été,cornet,vanille,boule
+Crêpe:Chandeleur,Bretagne,poêle,sauter,Nutella
+Frites:pommes de terre,huile,Belgique,ketchup,McDo
+Fromage:lait,camembert,vache,odeur,plateau
+Champagne:bulles,fête,bouteille,boire,bouchon
+Chat:miaou,félin,souris,griffes,ronronner
+Chien:aboyer,os,niche,fidèle,laisse
+Éléphant:trompe,gros,défenses,Afrique,oreilles
+Pingouin:banquise,froid,noir,blanc,oiseau
+Requin:dents,mer,aileron,poisson,danger
+Escargot:coquille,lent,bave,cornes,salade
+Abeille:miel,ruche,piquer,reine,fleur
+Anniversaire:gâteau,bougies,cadeaux,âge,souffler
+Halloween:citrouille,bonbons,sorcière,déguisement,octobre
+Pâques:œufs,cloches,lapin,chocolat,chasser
+Vacances:été,partir,repos,congés,plage
+Pompier:feu,rouge,camion,échelle,sirène
+Coiffeur:cheveux,ciseaux,couper,salon,shampoing
+Facteur:lettre,courrier,poste,colis,vélo
+Cuisinier:restaurant,toque,plat,chef,manger
+Astronaute:espace,fusée,Lune,combinaison,étoiles
+Pirate:bateau,trésor,perroquet,crochet,mer`.split('\n');
+const SONGS=`Les Champs-Élysées Joe Dassin
+Alexandrie Alexandra Claude François
+I Will Survive Gloria Gaynor
+La Bohème Charles Aznavour
+Dancing Queen ABBA
+Les Lacs du Connemara Michel Sardou
+Allumer le feu Johnny Hallyday
+Femme libérée Cookie Dingler
+Y.M.C.A. Village People
+Pour que tu m'aimes encore Céline Dion
+We Will Rock You Queen
+La Isla Bonita Madonna
+Belle-Île-en-Mer Laurent Voulzy
+Billie Jean Michael Jackson
+Ella elle l'a France Gall
+Les Sunlights des tropiques Gilbert Montagné
+Wonderwall Oasis
+Envole-moi Jean-Jacques Goldman
+Wannabe Spice Girls
+L'Aventurier Indochine
+Let It Be The Beatles
+Papaoutai Stromae
+Born to Be Alive Patrick Hernandez
+Il jouait du piano debout France Gall
+Sweet Caroline Neil Diamond
+Balance ton quoi Angèle
+Ça (c'est vraiment toi) Téléphone
+Uptown Funk Bruno Mars
+Le Sud Nino Ferrer
+Take On Me a-ha
+Djadja Aya Nakamura
+La Macarena Los del Rio
+La Vie en rose Édith Piaf
+Non, je ne regrette rien Édith Piaf
+La Foule Édith Piaf
+Ne me quitte pas Jacques Brel
+Amsterdam Jacques Brel
+Emmenez-moi Charles Aznavour
+For me formidable Charles Aznavour
+La Mer Charles Trenet
+Douce France Charles Trenet
+Les Copains d'abord Georges Brassens
+L'Aigle noir Barbara
+Je t'aime moi non plus Serge Gainsbourg
+La Javanaise Serge Gainsbourg
+Comme d'habitude Claude François
+Cette année-là Claude François
+Magnolias for Ever Claude François
+Que je t'aime Johnny Hallyday
+L'Été indien Joe Dassin
+Et si tu n'existais pas Joe Dassin
+La Maladie d'amour Michel Sardou
+En chantant Michel Sardou
+Laisse béton Renaud
+Mistral gagnant Renaud
+Dès que le vent soufflera Renaud
+Il est libre Max Hervé Cristiani
+Je l'aime à mourir Francis Cabrel
+Petite Marie Francis Cabrel
+Quand la musique est bonne Jean-Jacques Goldman
+Je te donne Jean-Jacques Goldman
+Au bout de mes rêves Jean-Jacques Goldman
+Résiste France Gall
+Poupée de cire poupée de son France Gall
+La groupie du pianiste Michel Berger
+Foule sentimentale Alain Souchon
+Allô maman bobo Alain Souchon
+Rockcollection Laurent Voulzy
+Gaby oh Gaby Alain Bashung
+Voyage voyage Desireless
+Joe le taxi Vanessa Paradis
+Les démons de minuit Images
+Nuit de folie Début de soirée
+Chacun fait c'qui lui plaît Chagrin d'amour
+Marcia Baïla Les Rita Mitsouko
+3e sexe Indochine
+Un autre monde Téléphone
+Cendrillon Téléphone
+La salsa du démon Le Grand Orchestre du Splendid
+La danse des canards J.J. Lionel
+Partenaire particulier Partenaire Particulier
+Toute première fois Jeanne Mas
+Désenchantée Mylène Farmer
+Sans contrefaçon Mylène Farmer
+Il suffira d'un signe Jean-Jacques Goldman
+Casser la voix Patrick Bruel
+Place des grands hommes Patrick Bruel
+Sous le vent Garou Céline Dion
+Belle Notre-Dame de Paris
+Le temps des cathédrales Bruno Pelletier
+Tomber la chemise Zebda
+Je danse le Mia IAM
+Manhattan-Kaboul Renaud Axelle Red
+J'ai demandé à la lune Indochine
+Moi... Lolita Alizée
+Ces soirées-là Yannick
+Formidable Stromae
+Alors on danse Stromae
+Je veux Zaz
+Dernière danse Indila
+Sapés comme jamais Gims
+Bella Gims
+Est-ce que tu m'aimes Gims
+On ira Zaz
+Andalouse Kendji Girac
+Color Gitano Kendji Girac
+Éblouie par la nuit Zaz
+La Grenade Clara Luciani
+Tout oublier Angèle
+La Kiffance Naps
+Je vole Louane
+Jour 1 Louane
+Santiano Hugues Aufray
+Céline Hugues Aufray
+Bohemian Rhapsody Queen
+Don't Stop Me Now Queen
+Thriller Michael Jackson
+Beat It Michael Jackson
+Like a Virgin Madonna
+Mamma Mia ABBA
+Gimme Gimme Gimme ABBA
+Hey Jude The Beatles
+Yellow Submarine The Beatles
+Satisfaction The Rolling Stones
+Imagine John Lennon
+Stayin' Alive Bee Gees
+Hotel California Eagles
+Eye of the Tiger Survivor
+The Final Countdown Europe
+Sweet Dreams Eurythmics
+Girls Just Want to Have Fun Cyndi Lauper
+Wake Me Up Before You Go-Go Wham!
+Every Breath You Take The Police
+I Wanna Dance with Somebody Whitney Houston
+My Heart Will Go On Céline Dion
+...Baby One More Time Britney Spears
+I Want It That Way Backstreet Boys
+Zombie The Cranberries
+What's Up 4 Non Blondes
+Angels Robbie Williams
+Rolling in the Deep Adele
+Someone Like You Adele
+Shape of You Ed Sheeran
+Perfect Ed Sheeran
+Happy Pharrell Williams
+Despacito Luis Fonsi
+Poker Face Lady Gaga
+Single Ladies Beyoncé
+Viva la Vida Coldplay
+Waka Waka Shakira`.split('\n');
+const v=document.getElementById('v'),sc=document.getElementById('sc');
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,x)=>{try{localStorage.setItem(k,x)}catch(e){}};
+let key=get('ytkey')||'',score=[0,0],team=0,card,song,vids=[],vi=0,timer;
+const el=(t,x='',c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const show=(...n)=>v.replaceChildren(...n);
+const btn=(x,f,c)=>{const b=el('button',x,c);b.onclick=f;return b};
+function pick(list,name){let u=[];try{u=JSON.parse(get(name))||[]}catch(e){}
+ let free=list.map((_,i)=>i).filter(i=>!u.includes(i));
+ if(!free.length){u=[];free=list.map((_,i)=>i)}
+ const i=free[Math.random()*free.length|0];set(name,JSON.stringify([...u,i]));return list[i]}
+function setup(){
+ const i=el('input');i.type='password';i.placeholder='Clé API YouTube';i.value=key;
+ show(el('p','Colle ta clé API YouTube. Elle reste sur cet appareil.'),i,btn('Enregistrer',()=>{key=i.value.trim();set('ytkey',key);home()}),btn('Jouer sans clé (manuel)',()=>{api=false;set('api','0');home()},'s'))}
+let mode='';
+const INTL=[2,4,8,10,11,13,16,18,20,22,24,27,29,31,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149];
+let api=get('api')==='1';
+function sw(){const d=el('div','','sw');
+ [['Manuel',false],['API YouTube',true]].forEach(([t,x])=>{const b=btn(t,()=>{api=x;set('api',x?'1':'0');home()},api===x?'on':'');b.setAttribute('aria-pressed',api===x);d.append(b)});
+ return d}
+function choose(){sc.textContent='';
+ const go=m=>()=>{mode=m;home()};
+ show(sw(),el('div','Quelles chansons pour cette partie ?','c'),btn('🇫🇷 Chansons françaises',go('fr')),btn('🌍 Françaises et internationales',go('all')))}
+function home(){clearInterval(timer);
+ if(api&&!key)return setup();
+ if(!mode)return choose();
+ sc.textContent=`Équipe 1 : ${score[0]} · Équipe 2 : ${score[1]}`;
+ show(sw(),el('div',`Équipe ${team+1} : passez l’appareil au chanteur, lui seul regarde.`,'c'),btn('Je suis le chanteur',draw),...(api?[btn('Changer la clé',setup,'s')]:[]))}
+async function draw(){
+ card=pick(CARDS,'c100').split(':');newSong()}
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});
+let mem={d:'',n:0};
+function count(add){try{mem=JSON.parse(get('quota'))||mem}catch(e){}
+ if(mem.d!==today())mem={d:today(),n:0};
+ mem.n+=add;set('quota',JSON.stringify(mem));
+ document.getElementById('q').textContent=`Recherches restantes aujourd’hui : environ ${Math.max(0,100-mem.n)}/100`}
+count(0);
+async function newSong(){clearInterval(timer);
+ song=pick(mode==='fr'?SONGS.filter((_,i)=>!INTL.includes(i)):SONGS,'s150-'+mode);
+ if(!api)return play();
+ show(el('div','Recherche de l’instrumentale…','c'));
+ try{
+  const p=new URLSearchParams({part:'snippet',type:'video',videoEmbeddable:'true',maxResults:'5',q:song+' karaoké instrumental',key});
+  const r=await fetch('https://www.googleapis.com/youtube/v3/search?'+p);
+  count(1);
+  if(!r.ok){const t=await r.text();if(/quota|rateLimit/i.test(t))throw 'quota';throw 0}
+  vids=(await r.json()).items.map(x=>x.id.videoId);vi=0;
+  if(!vids.length)throw 0;
+  play()
+ }catch(e){if(e==='quota'){count(100);show(el('div','Plus de recherches pour aujourd’hui ! Le quota YouTube repart vers 9 h (heure française).','c'),btn('Continuer en manuel',()=>{api=false;set('api','0');play()}),btn('Retour',home,'s'));return}
+  show(el('div','La recherche a échoué. Vérifie la clé, la connexion ou le quota du jour.','c'),btn('Réessayer',newSong),btn('Changer la clé',setup,'s'))}}
+function play(){
+ const c=el('div','','c');
+ c.append(el('div',card[0],'big'),el('div','Interdits : '+card[1].split(',').join(' · ')));
+ let media;let f=null;
+ if(api){f=el('iframe');f.allow='autoplay; encrypted-media';f.referrerPolicy='strict-origin-when-cross-origin';
+  const load=()=>f.src=`https://www.youtube.com/embed/${vids[vi]}?playsinline=1&rel=0`;load();
+  media=[f,btn('Autre vidéo',()=>{vi=(vi+1)%vids.length;load()},'s')]}
+ else{const l=el('a','▶️ Ouvrir la recherche YouTube','b');l.target='_blank';l.rel='noopener';
+  l.href='https://www.youtube.com/results?search_query='+encodeURIComponent(song+' karaoké instrumental');
+  media=[el('div','Chanson : '+song,'c'),l]}
+ const n=el('div','60','big');
+ const go=btn('⏱️ Lancer le chrono',()=>{go.disabled=true;const fin=Date.now()+60000;timer=setInterval(()=>{const t=Math.ceil((fin-Date.now())/1000);n.textContent=t;if(t<=0){clearInterval(timer);n.textContent='Temps écoulé !';if(f)f.src=''}},250)});
+ show(c,...media,btn('🔀 Changer de chanson',newSong,'s'),n,go,btn('✅ Trouvé',()=>end(1)),btn('🚫 Interdit ou raté',()=>end(0),'s'))}
+function end(p){clearInterval(timer);score[team]+=p;team=1-team;
+ sc.textContent=`Équipe 1 : ${score[0]} · Équipe 2 : ${score[1]}`;
+ show(el('div',(p?'Bravo ! ':'Perdu ! ')+'La réponse était : '+card[0],'c'),btn('Tour suivant',home),btn('Nouvelle partie',()=>{score=[0,0];team=0;mode='';home()},'s'))}
+const awake=()=>{navigator.wakeLock?.request('screen').catch(()=>{})};
+document.addEventListener?.('click',awake,{once:true});
+document.addEventListener?.('visibilitychange',()=>{if(!document.hidden)awake()});
+home();
+</script></body></html>
